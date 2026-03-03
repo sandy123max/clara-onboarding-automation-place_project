@@ -1,0 +1,41 @@
+[
+    {
+        "field": "business_hours.days",
+        "old": [],
+        "new": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ]
+    },
+    {
+        "field": "business_hours.start",
+        "old": null,
+        "new": "8 AM"
+    },
+    {
+        "field": "business_hours.end",
+        "old": null,
+        "new": "5 PM"
+    },
+    {
+        "field": "emergency_routing_rules.after_hours_exception",
+        "old": null,
+        "new": "G&M Pressure Washing (gas stations)"
+    },
+    {
+        "field": "questions_or_unknowns.removed",
+        "value": "Business hours not specified in demo"
+    },
+    {
+        "field": "questions_or_unknowns.added",
+        "value": "Timezone not confirmed."
+    },
+    {
+        "field": "notes",
+        "old": "",
+        "new": "Notification Email: info@benselectricsolutionsteam.com\nCall-out fee: $115\nHourly rate: $98 per hour\n"
+    }
+]

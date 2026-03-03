@@ -1,0 +1,33 @@
+{
+    "account_id": "ben_electric",
+    "company_name": "Ben's Electric Solutions",
+    "business_hours": {
+        "days": [],
+        "start": null,
+        "end": null,
+        "timezone": null
+    },
+    "office_address": null,
+    "services_supported": [
+        "Electrical services"
+    ],
+    "emergency_definition": [
+        "Emergency electrical issues"
+    ],
+    "emergency_routing_rules": {},
+    "non_emergency_routing_rules": {},
+    "call_transfer_rules": {
+        "timeout_seconds": null,
+        "retry_count": null,
+        "fallback_message": null
+    },
+    "integration_constraints": [
+        "Uses Jobber CRM"
+    ],
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [
+        "Business hours not specified in demo"
+    ],
+    "notes": ""
+}

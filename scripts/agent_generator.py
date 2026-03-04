@@ -1,15 +1,16 @@
-def generate_agent_spec(memo):
-    business_hours = memo["business_hours"]
-    emergency_rules = memo["emergency_routing_rules"]
-    notes = memo["notes"]
+def generate_agent_spec(memo, version="v1"):
+    business_hours = memo.get("business_hours", {})
+    emergency_rules = memo.get("emergency_routing_rules", {})
+    transfer_rules = memo.get("call_transfer_rules", {})
+    notes = memo.get("notes", "")
 
     return {
-        "agent_name": f"{memo['company_name']} AI Receptionist",
-        "version": memo.get("version", "v1"),
+        "agent_name": f"{memo.get('company_name', 'Company')} AI Receptionist",
+        "version": version,
         "voice_style": "Professional, calm, concise",
 
         "system_prompt": f"""
-You are the AI receptionist for {memo['company_name']}.
+You are the AI receptionist for {memo.get('company_name')}.
 
 ========================
 BUSINESS HOURS
@@ -70,7 +71,17 @@ SERVICE NOTES
 Never hallucinate missing data.
 Never create jobs automatically.
 Only use confirmed operational rules.
-"""
-        ,
-        "transfer_protocol": memo["call_transfer_rules"]
+""",
+
+        "key_variables": {
+            "business_hours": business_hours,
+            "emergency_rules": emergency_rules,
+            "transfer_rules": transfer_rules
+        },
+
+        "transfer_protocol": transfer_rules,
+
+        "fallback_protocol": {
+            "on_transfer_failure": "Apologize and assure prompt follow-up."
+        }
     }

@@ -1,0 +1,29 @@
+{
+    "account_id": "acc_5",
+    "company_name": "Acc 5",
+    "business_hours": {
+        "days": [],
+        "start": null,
+        "end": null,
+        "timezone": null
+    },
+    "office_address": null,
+    "services_supported": [],
+    "emergency_definition": [],
+    "emergency_routing_rules": {},
+    "non_emergency_routing_rules": {},
+    "call_transfer_rules": {
+        "timeout_seconds": null,
+        "retry_count": null,
+        "fallback_message": null
+    },
+    "integration_constraints": [],
+    "after_hours_flow_summary": "",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": [
+        "Timezone not confirmed.",
+        "Business start time not confirmed.",
+        "Business end time not confirmed."
+    ],
+    "notes": ""
+}

@@ -1,6 +1,6 @@
 {
     "account_id": "ben_electric",
-    "company_name": "Ben's Electric Solutions",
+    "company_name": "Ben Electric",
     "business_hours": {
         "days": [
             "Monday",
@@ -15,23 +15,19 @@
     },
     "office_address": null,
     "services_supported": [
-        "Electrical services"
+        "Electrical"
     ],
-    "emergency_definition": [
-        "Emergency electrical issues"
-    ],
+    "emergency_definition": [],
     "emergency_routing_rules": {
         "after_hours_exception": "G&M Pressure Washing (gas stations)"
     },
     "non_emergency_routing_rules": {},
     "call_transfer_rules": {
-        "timeout_seconds": null,
+        "timeout_seconds": 30,
         "retry_count": null,
         "fallback_message": null
     },
-    "integration_constraints": [
-        "Uses Jobber CRM"
-    ],
+    "integration_constraints": [],
     "after_hours_flow_summary": "",
     "office_hours_flow_summary": "",
     "questions_or_unknowns": [

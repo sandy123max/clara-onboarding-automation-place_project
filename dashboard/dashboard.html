@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Clara Automation Pipeline Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f8;
+margin:0;
+padding:40px;
+}
+
+h1{
+text-align:center;
+color:#2c3e50;
+}
+
+.section{
+background:white;
+padding:25px;
+margin-bottom:25px;
+border-radius:8px;
+box-shadow:0px 2px 6px rgba(0,0,0,0.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th, td{
+padding:12px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#2c3e50;
+color:white;
+}
+
+.metric{
+font-size:18px;
+margin:8px 0;
+}
+
+img{
+margin-top:20px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Clara Automation Pipeline Dashboard</h1>
+
+
+<div class="section">
+
+<h2>Project Overview</h2>
+
+<p>
+This system automatically processes demo and onboarding call transcripts to generate
+structured account configuration files.
+
+The pipeline extracts key business rules from demo calls and generates an initial configuration (v1).
+When onboarding updates arrive, the system applies modifications and produces an updated version (v2).
+</p>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Pipeline Architecture</h2>
+
+<p>
+
+Demo Transcript  
+⬇  
+Extraction Engine  
+⬇  
+Account Memo JSON (v1)  
+⬇  
+Agent Configuration (v1)
+
+</p>
+
+<p>
+
+Onboarding Transcript  
+⬇  
+Patch Engine  
+⬇  
+Updated Memo JSON  
+⬇  
+Agent Configuration (v2)
+
+</p>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Batch Processing Metrics</h2>
+
+<div class="metric">Demo Calls Processed: <b>5</b></div>
+<div class="metric">Onboarding Calls Processed: <b>5</b></div>
+<div class="metric">Initial Configurations Generated (v1): <b>5</b></div>
+<div class="metric">Updated Configurations Generated (v2): <b>5</b></div>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Accounts Processed</h2>
+
+<table>
+
+<tr>
+<th>Account</th>
+<th>v1 Generated</th>
+<th>v2 Updated</th>
+</tr>
+
+<tr>
+<td>ben_electric</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>acc_2</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>acc_3</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>acc_4</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+<tr>
+<td>acc_5</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+
+</table>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Detected Configuration Changes (v1 → v2)</h2>
+
+<table>
+
+<tr>
+<th>Field</th>
+<th>Old Value</th>
+<th>New Value</th>
+</tr>
+
+<tr>
+<td>business_hours.days</td>
+<td>[]</td>
+<td>Monday, Tuesday, Wednesday, Thursday, Friday</td>
+</tr>
+
+<tr>
+<td>business_hours.start</td>
+<td>15 AM</td>
+<td>8 AM</td>
+</tr>
+
+<tr>
+<td>business_hours.end</td>
+<td>20 PM</td>
+<td>5 PM</td>
+</tr>
+
+<tr>
+<td>emergency_routing_rules.after_hours_exception</td>
+<td>null</td>
+<td>G&M Pressure Washing (gas stations)</td>
+</tr>
+
+<tr>
+<td>notes</td>
+<td>Notification Email: Ben@Benselectricsolutionsteam.com</td>
+<td>
+Notification Email: info@benselectricsolutionsteam.com <br>
+Call-out fee: $115 <br>
+Hourly rate: $98 per hour
+</td>
+</tr>
+
+</table>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>n8n Workflow Execution</h2>
+
+<p>
+The automation pipeline is orchestrated using n8n.
+The workflow triggers a batch processing script that processes demo transcripts
+and onboarding transcripts to generate and update configuration files.
+</p>
+
+<img src="images/n8n-workflow.png" width="900">
+
+<p>
+The output logs confirm successful execution where all demo and onboarding files
+were processed and configurations were generated for each account.
+</p>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Automation Flow</h2>
+
+<p>
+
+1. Demo transcripts are parsed and structured into account configuration JSON.  
+<br><br>
+
+2. Initial configuration files (v1) are generated automatically.  
+<br><br>
+
+3. Onboarding transcripts provide updates to business rules.  
+<br><br>
+
+4. Patch engine applies updates and generates configuration version v2.  
+
+</p>
+
+</div>
+
+
+
+</body>
+
+</html>
